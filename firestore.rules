@@ -123,6 +123,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Ankündigungen in der Glocke (neue Folgen, Neuerungen) – schreibt nur das Admin-Skript.
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     match /ratings/{ratingId} {
       allow read: if true;
       allow create: if canCreateRating(ratingId, 'episodes');

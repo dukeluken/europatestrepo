@@ -7,14 +7,19 @@
 // Legt nur an, überschreibt nie. Die Folge kommt in der Reihenfolge ans Ende der Serie.
 // Danach: Cover laden (cover_finder bzw. tkkg_cover_finder.py) und
 // "node build-episode-info.mjs" für Klappentext-Zuordnung, dann App deployen.
+// Legt automatisch eine Mitteilung für die Glocke an (abschaltbar mit --no-announce).
 import { initAdmin, readCollection } from './lib.mjs';
+import { createAnnouncement } from './announce.mjs';
 
 const COLLECTIONS = { ddf: 'episodes', tkkg: 'tkkg_episodes' };
+const SERIES_NAMES = { ddf: 'Die drei ???', tkkg: 'TKKG' };
+const FLAGS = ['--dry-run', '--no-announce'];
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, arg, i, all) => {
-  if (arg.startsWith('--') && arg !== '--dry-run') pairs.push([arg.slice(2), all[i + 1]]);
+  if (arg.startsWith('--') && !FLAGS.includes(arg)) pairs.push([arg.slice(2), all[i + 1]]);
   return pairs;
 }, []));
 const dryRun = process.argv.includes('--dry-run');
+const announce = !process.argv.includes('--no-announce');
 
 const collection = COLLECTIONS[args.series];
 const id = String(args.id || '');
@@ -43,4 +48,14 @@ await db.collection(collection).doc(id).create(doc);
 const check = (await db.collection(collection).doc(id).get()).data();
 const ok = JSON.stringify(check, Object.keys(check).sort()) === JSON.stringify(doc, Object.keys(doc).sort());
 console.log(ok ? `VERIFIKATION OK: ${collection}/${id} angelegt.` : 'VERIFIKATION FEHLGESCHLAGEN');
+if (ok && announce) {
+  const label = isSpecial ? `Special: ${doc.titel}` : `Folge ${nr}: ${doc.titel}`;
+  const created = await createAnnouncement(db, {
+    titel: `Neue Folge bei ${SERIES_NAMES[args.series]}`,
+    text: `${label} ist jetzt in der App und kann bewertet werden.`,
+    series: args.series,
+    folge: id
+  });
+  console.log('Mitteilung in der Glocke angelegt:', created.titel, '–', created.text);
+}
 process.exit(ok ? 0 : 1);

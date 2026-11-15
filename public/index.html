@@ -199,6 +199,9 @@
         .notif-time { color: var(--faint); font-size: 12px; font-weight: 600; margin-top: 4px; display: flex; align-items: center; gap: 6px; }
         .notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
         .notif-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+        .notif-desc { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .news-avatar { background: var(--cyan-soft); color: var(--cyan); }
+        .news-avatar.is-episode { background: var(--red-soft); color: #FF5A61; }
         .notif-empty { padding: 24px 18px 28px; text-align: center; color: var(--muted); font-size: 14px; }
         .review-card.flash { animation: reviewFlash 2.2s var(--ease); }
         @keyframes reviewFlash { 0%, 40% { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.35); } 100% { border-color: var(--line); box-shadow: none; } }
@@ -1598,17 +1601,25 @@
         let notifBaseline = null;      // Gelesen-Stand beim Öffnen (für die Hervorhebung im offenen Panel)
         let lastUnreadCount = null;
 
+        let announcements = [];        // Ankündigungen (neue Folgen, Neuerungen) aus Firestore
+
         function reviewTime(review) {
             return new Date(review.datum).getTime() || Number(review.id) || 0;
         }
 
-        // Mitteilungen aus allen Serien; jedes Element: { review, seriesId }.
+        function itemTime(item) {
+            return item.announcement ? Number(item.announcement.createdAt) || 0 : reviewTime(item.review);
+        }
+
+        // Mitteilungen: Bewertungen anderer aus allen Serien ({ review, seriesId }) und Ankündigungen ({ announcement }).
         function notificationItems() {
             if (!currentUser.id) return [];
-            return Object.keys(SERIES)
+            const ratingItems = Object.keys(SERIES)
                 .flatMap(seriesId => seriesData[seriesId].ratings.map(review => ({ review, seriesId })))
-                .filter(item => String(item.review.nutzerId) !== currentUser.id)
-                .sort((a, b) => reviewTime(b.review) - reviewTime(a.review))
+                .filter(item => String(item.review.nutzerId) !== currentUser.id);
+            const newsItems = announcements.map(announcement => ({ announcement, seriesId: announcement.series || null }));
+            return [...ratingItems, ...newsItems]
+                .sort((a, b) => itemTime(b) - itemTime(a))
                 .slice(0, NOTIFICATION_LIMIT);
         }
 
@@ -1653,7 +1664,7 @@
 
             const items = notificationItems();
             const seenAt = notificationsSeenAt();
-            const unread = items.filter(item => reviewTime(item.review) > seenAt).length;
+            const unread = items.filter(item => itemTime(item) > seenAt).length;
             badge.textContent = String(unread);
             badge.style.display = unread ? '' : 'none';
             bell.setAttribute('aria-label', unread ? `Mitteilungen, ${unread} neu` : 'Mitteilungen');
@@ -1671,11 +1682,13 @@
         function renderNotificationList(items = notificationItems()) {
             const list = document.getElementById('notif-list');
             if (!items.length) {
-                list.innerHTML = `<div class="notif-empty">${icon('bell')}<p>Noch keine Bewertungen von anderen.</p></div>`;
+                list.innerHTML = `<div class="notif-empty">${icon('bell')}<p>Noch keine Mitteilungen.</p></div>`;
                 return;
             }
             const baseline = notifBaseline ?? notificationsSeenAt();
-            list.innerHTML = items.map(({ review, seriesId }) => {
+            list.innerHTML = items.map(item => {
+                if (item.announcement) return announcementItemHtml(item.announcement, baseline);
+                const { review, seriesId } = item;
                 const time = reviewTime(review);
                 const isUnread = time > baseline;
                 const edited = Number(review.id) && time - Number(review.id) > 60000;
@@ -1693,6 +1706,42 @@
             }).join('');
         }
 
+        function announcementItemHtml(announcement, baseline) {
+            const time = Number(announcement.createdAt) || 0;
+            const isUnread = time > baseline;
+            const series = SERIES[announcement.series];
+            const isEpisode = announcement.typ === 'folge';
+            return `<button class="notif-item notif-news ${isUnread ? 'unread' : ''}" type="button" data-notif-announcement="${escapeHtml(String(announcement.id))}">
+                <span class="avatar news-avatar ${isEpisode ? 'is-episode' : ''}">${icon(isEpisode ? 'book' : 'star', 'icon-sm')}</span>
+                <div class="notif-body">
+                    <div class="notif-text"><strong>${escapeHtml(announcement.titel || 'Neuigkeit')}</strong></div>
+                    <div class="notif-desc">${series ? `<span class="series-tag series-tag-${series.id}">${escapeHtml(series.short)}</span> ` : ''}${escapeHtml(announcement.text || '')}</div>
+                    <div class="notif-time">${isUnread ? '<span class="notif-dot"></span>' : ''}${escapeHtml(relativeTime(time))}</div>
+                </div>
+            </button>`;
+        }
+
+        // Ankündigung öffnen: neue Folge -> Folge in der richtigen Serie; Neuerung -> Fenster mit dem Text.
+        function openAnnouncement(announcementId) {
+            const announcement = announcements.find(item => String(item.id) === String(announcementId));
+            closeNotifications();
+            if (!announcement) return;
+            if (announcement.series && announcement.folgeId && SERIES[announcement.series]) {
+                if (announcement.series !== currentSeriesId) switchSeries(announcement.series, { silent: true });
+                const exists = stammdaten.some(episode => episodeId(episode) === announcement.folgeId);
+                if (exists) return openEpisode(announcement.folgeId);
+            }
+            infoRequestId++;
+            document.getElementById('info-meta').textContent = announcement.typ === 'folge' ? 'Neue Folge' : 'Neu in der App';
+            document.getElementById('info-title').textContent = announcement.titel || 'Neuigkeit';
+            document.getElementById('info-body').innerHTML = String(announcement.text || '')
+                .split(/\n{2,}/).map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`).join('');
+            document.getElementById('info-source').innerHTML = '';
+            const modal = document.getElementById('infoModal');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
         function toggleNotifications() {
             const panel = document.getElementById('notif-panel');
             if (panel.classList.contains('active')) return closeNotifications();
@@ -1705,7 +1754,7 @@
             document.getElementById('notif-list').scrollTop = 0;
 
             // Alles Angezeigte als gelesen markieren.
-            const newest = items.length ? reviewTime(items[0].review) : 0;
+            const newest = items.length ? itemTime(items[0]) : 0;
             if (newest > notifBaseline) {
                 fb.updateDoc(fb.doc(fb.db, 'users', currentUser.id), { notificationsSeenAt: Math.round(newest) })
                     .catch(err => console.warn('Gelesen-Status konnte nicht gespeichert werden:', err));
@@ -1739,6 +1788,12 @@
         }
 
         document.addEventListener('click', event => {
+            const news = event.target.closest('[data-notif-announcement]');
+            if (news) {
+                event.preventDefault();
+                openAnnouncement(news.dataset.notifAnnouncement);
+                return;
+            }
             const item = event.target.closest('[data-notif-review]');
             if (item) {
                 event.preventDefault();
@@ -1844,6 +1899,11 @@
                     refreshSharedDailyState();
                 }, err => console.warn(`FdT (${config.name}) konnte nicht geladen werden:`, err));
             }
+
+            fb.onSnapshot(fb.collection(fb.db, 'announcements'), snap => {
+                announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderNotifications();
+            }, err => console.warn('Ankündigungen konnten nicht geladen werden:', err));
 
             fb.onSnapshot(fb.collection(fb.db, 'users'), snap => {
                 nutzer = snap.docs.map(d => d.data());
