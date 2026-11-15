@@ -1,6 +1,6 @@
 {
   "quelle": "Wikipedia-Artikel „TKKG“, Abschnitt Folgenindex (de.wikipedia.org, Revision 271439933), abgerufen am 2026-11-10",
-  "hinweis": "Special 9 (Erscheinungstermin 13.11.2026) ist noch nicht enthalten. Korrigiert auf den Hörspieltitel: F-049, F-156.",
+  "hinweis": "Korrigiert auf den Hörspieltitel: F-049, F-156. Special 9 am 15.11.2026 ergänzt (erschienen am 13.11.2026).",
   "episodes": [
     {
       "nr": 1,
@@ -1507,6 +1507,12 @@
       "titel": "Die Weihnachtsgeiseln",
       "jahr": 2025,
       "folgeId": "S-008"
+    },
+    {
+      "nr": "Special",
+      "titel": "Die Jagd nach dem Luxus-Adventskalender",
+      "jahr": 2026,
+      "folgeId": "S-009"
     }
   ]
 }

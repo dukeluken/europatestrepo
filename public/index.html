@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#000000">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="europa_icon_192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Europa Ranking">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -648,6 +648,32 @@
         .heat.l4 { background: var(--cyan); }
         .heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; color: var(--faint); font-size: 11px; font-weight: 600; }
 
+        /* i-Blase und Klappentext-Fenster */
+        .pill-row { display: flex; justify-content: center; align-items: center; gap: 6px; }
+        .pill-info {
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: 1px solid var(--line-strong);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: 15px;
+            transition: border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+        }
+        .pill-info:hover { border-color: var(--cyan); color: var(--cyan); }
+        .pill-info:active { transform: scale(0.9); }
+        .info-body p { margin: 0 0 12px; color: #D6D6DC; font-size: 15px; line-height: 1.6; }
+        .info-source { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; font-weight: 600; }
+        .info-source:empty { display: none; }
+        .info-source a { display: inline-flex; align-items: center; gap: 4px; color: var(--cyan); text-decoration: none; }
+        .info-loading { display: grid; gap: 8px; }
+        .info-loading span { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+        .info-loading span:last-child { width: 60%; }
+
         .episode-detail { text-align: center; margin-top: -18px; }
         .cover-img-detail { display: block; width: min(220px, 62%); aspect-ratio: 1 / 1; object-fit: cover; margin: 0 auto 18px; border-radius: 18px; background: var(--surface-2); box-shadow: 0 20px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08); }
         .episode-detail h2 { font-size: 24px; line-height: 1.2; margin: 10px 0 12px; }
@@ -851,6 +877,7 @@
         <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol>
         <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/></symbol>
         <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
         <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
         <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></symbol>
@@ -1036,6 +1063,23 @@
         </div>
     </div>
 
+    <!-- KLAPPENTEXT (live aus dem Fan-Wiki) – steht im DOM nach dem Folgenfenster, liegt also darüber -->
+    <div class="modal-overlay" id="infoModal" onclick="if (event.target === this) closeEpisodeInfo()" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="info-title">
+            <div class="modal-head">
+                <div>
+                    <div class="meta" id="info-meta"></div>
+                    <h2 id="info-title">Inhalt</h2>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Schließen" onclick="closeEpisodeInfo()"><svg class="icon"><use href="#i-x"/></svg></button>
+            </div>
+            <div id="info-body" class="info-body"></div>
+            <div id="info-source" class="info-source"></div>
+        </div>
+    </div>
+
+
+
     <div class="profile-view" id="user-profile-view" aria-hidden="true">
         <div class="profile-topbar">
             <button class="icon-btn" type="button" aria-label="Zurück" onclick="closeUserProfile()"><svg class="icon"><use href="#i-back"/></svg></button>
@@ -1137,6 +1181,8 @@
                 dailyId: 'daily',
                 coverDir: 'ddf_covers',
                 coverPrefix: 'ddf',
+                wikiHost: 'die-drei-fragezeichen.fandom.com',
+                wikiName: 'Die drei Fragezeichen Wiki',
                 loaderChars: ['?', '?', '?'],
                 logoHtml: '<span class="logo-ddf"><span>?</span><span>?</span><span>?</span></span>'
             },
@@ -1150,6 +1196,8 @@
                 dailyId: 'daily_tkkg',
                 coverDir: 'tkkg_covers',
                 coverPrefix: 'tkkg',
+                wikiHost: 'tkkg.fandom.com',
+                wikiName: 'TKKG Wiki',
                 loaderChars: ['T', 'K', 'K', 'G'],
                 logoHtml: '<span class="logo-tkkg"><span>T</span><span>K</span><span>K</span><span>G</span></span>'
             }
@@ -1337,6 +1385,7 @@
             document.addEventListener('keydown', event => {
                 if (event.key !== 'Escape') return;
                 if (confirmResolver) return resolveConfirm(false);
+                if (document.getElementById('infoModal').classList.contains('active')) return closeEpisodeInfo();
                 closeRateModal();
                 closeNotifications();
                 closeEpisodeReviews();
@@ -2759,7 +2808,7 @@
             const stats = folge ? getStats(episodeId(folge)) : { avg: '-', count: reviews.length };
             const header = `<div class="episode-detail">
                     ${coverImg(folge, 'cover-img-detail')}
-                    <span class="pill">${escapeHtml(folge ? episodeMeta(folge) : '')}</span>
+                    <div class="pill-row"><span class="pill">${escapeHtml(folge ? episodeMeta(folge) : '')}</span>${folge ? infoBubble(folge) : ''}</div>
                     <h2 id="episode-reviews-title">${escapeHtml(folge ? folge.titel : 'Unbekannte Folge')}</h2>
                     <div>${scoreBadge(stats.avg, `${stats.count} ${stats.count === 1 ? 'Stimme' : 'Stimmen'}`)}</div>
                     ${folge ? getMusicLinks(folge) : ''}
@@ -2816,6 +2865,135 @@
             event.preventDefault();
             event.stopPropagation();
             openEpisode(target.dataset.openEpisode);
+        });
+
+        // --- KLAPPENTEXT: live aus dem Fan-Wiki (wird nicht bei uns gespeichert) ---
+        let episodeInfoMap = null;               // Promise auf public/episode-info.json (Folge → Wiki-Seite)
+        const klappentextCache = new Map();      // nur im Speicher, solange die App offen ist
+        let infoRequestId = 0;
+
+        function loadEpisodeInfoMap() {
+            if (!episodeInfoMap) {
+                episodeInfoMap = fetch('./episode-info.json', { cache: 'no-cache' })
+                    .then(res => (res.ok ? res.json() : null))
+                    .catch(() => null);
+            }
+            return episodeInfoMap;
+        }
+
+        function infoBubble(episode) {
+            return `<button class="pill pill-info" type="button" data-info-episode="${escapeHtml(episodeId(episode))}" aria-label="Inhalt von ${escapeHtml(episodeLabel(episode))}" title="Inhalt">i</button>`;
+        }
+
+        // Wiki-Markup in lesbaren Text umwandeln.
+        function wikiToText(wikitext) {
+            let text = String(wikitext || '')
+                .replace(/<!--[\s\S]*?-->/g, '')
+                .replace(/<ref[^>]*\/>/g, '')
+                .replace(/<ref[\s\S]*?<\/ref>/g, '');
+            let previous;
+            do { previous = text; text = text.replace(/\{\{[^{}]*\}\}/g, ''); } while (text !== previous);
+            return text
+                .replace(/\[\[(?:Datei|File|Bild|Kategorie|Category):[^\]]*\]\]/gi, '')
+                .replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1')
+                .replace(/\[\[([^\]]*)\]\]/g, '$1')
+                .replace(/\[https?:\/\/\S+\s+([^\]]*)\]/g, '$1')
+                .replace(/\[https?:\/\/\S+\]/g, '')
+                .replace(/'{2,}/g, '')
+                .replace(/<br\s*\/?>/gi, '\n')
+                .replace(/<[^>]+>/g, '')
+                .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+                .split('\n').map(line => line.replace(/^[*#:;]+\s*/, '').trim()).join('\n')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        // Abschnitt "Klappentext" bis zur nächsten Überschrift.
+        function extractKlappentext(wikitext) {
+            const match = String(wikitext || '').match(/^(=+)\s*Klappentext\s*\1\s*$/m);
+            if (!match) return '';
+            const rest = wikitext.slice(match.index + match[0].length);
+            const next = rest.search(/^=+[^=\n].*=+\s*$/m);
+            return wikiToText(next >= 0 ? rest.slice(0, next) : rest);
+        }
+
+        function renderEpisodeInfo(requestId, { text = '', message = '', url = '', linkLabel = '' }) {
+            if (requestId !== infoRequestId) return;
+            const config = series();
+            document.getElementById('info-body').innerHTML = text
+                ? text.split(/\n{2,}/).map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`).join('')
+                : `<div class="empty-state" style="padding:18px 10px;">${icon('book')}<p>${escapeHtml(message)}</p></div>`;
+            document.getElementById('info-source').innerHTML = url
+                ? `<span>Quelle: ${escapeHtml(config.wikiName)} (Fandom)</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel)} ${icon('external', 'icon-sm')}</a>${text ? '<span>Klappentext © jeweiliger Verlag</span>' : ''}`
+                : '';
+        }
+
+        async function openEpisodeInfo(folgeId) {
+            const config = series();
+            const episode = stammdaten.find(item => episodeId(item) === String(folgeId));
+            if (!episode) return;
+            const requestId = ++infoRequestId;
+
+            document.getElementById('info-meta').textContent = episodeMeta(episode);
+            document.getElementById('info-title').textContent = episode.titel;
+            document.getElementById('info-body').innerHTML = '<div class="info-loading"><span></span><span></span><span></span><span></span></div>';
+            document.getElementById('info-source').innerHTML = '';
+            const modal = document.getElementById('infoModal');
+            modal.querySelector('.modal-content').scrollTop = 0;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+
+            const map = await loadEpisodeInfoMap();
+            const entry = map && map[config.id] ? map[config.id][episodeId(episode)] : null;
+            if (!entry || !entry.wiki) {
+                return renderEpisodeInfo(requestId, {
+                    message: `Für diese Folge gibt es im ${config.wikiName} noch keinen Klappentext.`,
+                    url: `https://${config.wikiHost}/de/wiki/Spezial:Suche?search=${encodeURIComponent(episode.titel)}`,
+                    linkLabel: 'Im Wiki suchen'
+                });
+            }
+
+            const pageUrl = `https://${config.wikiHost}/de/wiki/${encodeURIComponent(entry.wiki.replace(/ /g, '_'))}`;
+            const cacheKey = `${config.id}|${entry.wiki}`;
+            try {
+                let text = klappentextCache.get(cacheKey);
+                if (text === undefined) {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 12000);
+                    const apiUrl = `https://${config.wikiHost}/de/api.php?action=parse&page=${encodeURIComponent(entry.wiki)}&prop=wikitext&redirects=1&format=json&origin=*`;
+                    const res = await fetch(apiUrl, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    text = extractKlappentext(data && data.parse && data.parse.wikitext ? data.parse.wikitext['*'] : '');
+                    klappentextCache.set(cacheKey, text);
+                }
+                renderEpisodeInfo(requestId, text
+                    ? { text, url: pageUrl, linkLabel: 'Wiki-Seite öffnen' }
+                    : { message: `Im ${config.wikiName} steht zu dieser Folge noch kein Klappentext.`, url: pageUrl, linkLabel: 'Wiki-Seite öffnen' });
+            } catch (err) {
+                console.warn('Klappentext konnte nicht geladen werden:', err);
+                renderEpisodeInfo(requestId, {
+                    message: 'Der Klappentext konnte gerade nicht geladen werden. Bitte Internetverbindung prüfen.',
+                    url: pageUrl,
+                    linkLabel: 'Wiki-Seite öffnen'
+                });
+            }
+        }
+
+        function closeEpisodeInfo() {
+            infoRequestId++;
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.addEventListener('click', event => {
+            const bubble = event.target.closest('[data-info-episode]');
+            if (!bubble) return;
+            event.preventDefault();
+            event.stopPropagation();
+            openEpisodeInfo(bubble.dataset.infoEpisode);
         });
 
         function closeEpisodeReviews() {
@@ -2959,7 +3137,7 @@
                 ? `<div class="q-loader q-loader-${series().id}" role="status">${series().loaderChars.map(char => `<span aria-hidden="true">${escapeHtml(char)}</span>`).join('')}<span class="sr-only">Neuer Fall wird gemischt…</span></div>`
                 : `<img src="${getCoverUrl(dailyFolge)}" class="cover-img-daily" alt="Cover ${escapeHtml(episodeLabel(dailyFolge))}" onerror="showCoverFallback(this)"${openEpisodeAttr(dailyFolge)}>`;
             c.innerHTML = `
-                <div class="daily-kicker ${dim}"><span class="pill">${escapeHtml(episodeMeta(dailyFolge))}</span></div>
+                <div class="daily-kicker ${dim}"><span class="pill">${escapeHtml(episodeMeta(dailyFolge))}</span>${infoBubble(dailyFolge)}</div>
                 <div class="daily-cover">${coverHtml}</div>
                 <div class="${dim}">
                 <h3 class="daily-title"${dailyShuffling ? '' : openEpisodeAttr(dailyFolge)}>${escapeHtml(dailyFolge.titel)}</h3>

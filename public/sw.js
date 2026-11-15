@@ -1,9 +1,10 @@
-const CACHE_NAME = 'europa-ranking-v36';
+const CACHE_NAME = 'europa-ranking-v39-neue-folgen';
 const ASSETS = [
     './index.html',
     './manifest.json',
     './europa_icon_192.png',
-    './europa_icon_512.png'
+    './europa_icon_512.png',
+    './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
