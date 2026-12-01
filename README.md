@@ -47,6 +47,22 @@ node verify.mjs              # jederzeit erneut: Sheet vs. Firestore vergleichen
 - Es wird nichts überschrieben oder gelöscht; abweichende vorhandene Daten führen zum Abbruch.
 - Erneutes Ausführen ergänzt nur fehlende Datensätze.
 
+## Neue Folgen (automatisch)
+
+Die GitHub Action `.github/workflows/new-episodes.yml` läuft täglich um 05:15 UTC und startet
+`migration/check-new-episodes.mjs`. Das Skript liest die iTunes-Kataloge beider Serien (keine KI, keine Kosten):
+
+- angekündigte Folge → Release Radar (`upcoming`) + Cover + Mitteilung in der Glocke
+- erschienene Folge → bewertbare Folge + Cover + Mitteilung
+- verschobener Termin → Radar aktualisiert + Mitteilung
+
+Neue Cover werden committet und die App wird deployt. Manuell: in GitHub unter *Actions → Neue Folgen suchen → Run workflow*,
+lokal mit `cd migration && node check-new-episodes.mjs --dry-run`.
+
+Voraussetzung: Repository-Secret `FIREBASE_SERVICE_ACCOUNT` mit dem Inhalt von `migration/service-account.json`.
+
+Manuell eintragen geht weiterhin mit `add-upcoming.mjs` (Radar), `add-episode.mjs` (Folge) und `announce.mjs` (Mitteilung).
+
 ## Deploy
 
 ```sh

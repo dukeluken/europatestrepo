@@ -1,4 +1,4 @@
-const CACHE_NAME = 'europa-ranking-v40-ankuendigungen';
+const CACHE_NAME = 'europa-ranking-v42-auto';
 const ASSETS = [
     './index.html',
     './manifest.json',

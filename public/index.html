@@ -95,7 +95,7 @@
             -webkit-backdrop-filter: saturate(160%) blur(18px);
             border-bottom: 1px solid var(--line);
         }
-        .logo { font-family: 'Anton', sans-serif; font-size: 24px; text-transform: uppercase; color: white; letter-spacing: 0.01em; }
+        .logo { font-family: 'Anton', sans-serif; font-size: clamp(19px, 5.6vw, 24px); text-transform: uppercase; color: white; letter-spacing: 0.01em; white-space: nowrap; flex-shrink: 0; }
         .logo-ddf span:nth-child(1) { color: #FFFFFF; } .logo-ddf span:nth-child(2) { color: #ED1C24; } .logo-ddf span:nth-child(3) { color: #00AEEF; }
         .logo-tkkg { font-family: 'Alfa Slab One', Georgia, serif; color: #FFFFFF; font-size: 0.92em; letter-spacing: 0.01em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
 
@@ -134,7 +134,7 @@
         .avatar.lg { width: 72px; height: 72px; font-size: 28px; }
 
         /* ---------- Mitteilungen ---------- */
-        .header-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .header-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
         .bell-btn { position: relative; width: 40px; height: 40px; }
         .bell-btn.ring .icon { animation: bellRing 900ms var(--ease); transform-origin: 50% 10%; }
         @keyframes bellRing { 0%,100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
@@ -651,6 +651,44 @@
         .heat.l4 { background: var(--cyan); }
         .heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; color: var(--faint); font-size: 11px; font-weight: 600; }
 
+        /* ---------- Release Radar ---------- */
+        .radar-btn { color: var(--text); }
+        .radar-dot { position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 2px var(--black); animation: radarPulse 1.8s ease-in-out infinite; }
+        @keyframes radarPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
+        .radar-hero { text-align: center; margin-top: -4px; }
+        .radar-hero .daily-kicker { margin-bottom: 14px; }
+        .radar-hero .cover-img-detail { width: min(230px, 62%); }
+        .radar-hero .daily-title { font-size: 24px; margin: 4px 0 8px; }
+        .radar-date { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
+        .radar-date .icon { color: var(--cyan); }
+        .radar-note { margin-top: 18px; color: var(--faint); font-size: 12px; text-align: center; }
+        .radar-released { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding: 14px; border-radius: 14px; background: var(--cyan-soft); color: var(--cyan); font-weight: 800; }
+
+        /* Retro-Klappzahlen (wie ein alter Kalender / Fallblattanzeige) */
+        .flip-clock { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .flip-unit { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .flip-digits { display: flex; gap: 3px; perspective: 400px; }
+        .flip-card {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 50px;
+            border-radius: 7px;
+            background: linear-gradient(180deg, #2b2b31 0%, #222227 49.5%, #0f0f12 50.5%, #1a1a1f 100%);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+        .flip-card::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.85); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05); }
+        .flip-card::before { content: ''; position: absolute; top: calc(50% - 3px); left: -2px; right: -2px; height: 6px; background: radial-gradient(circle at 2px 3px, #55555c 1.6px, transparent 2px), radial-gradient(circle at calc(100% - 2px) 3px, #55555c 1.6px, transparent 2px); z-index: 1; }
+        .flip-num { font-family: 'Anton', sans-serif; font-size: 34px; line-height: 1; color: #F2F2F2; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5); }
+        .flip-card.flip .flip-num { animation: flipDown 420ms cubic-bezier(0.3, 0.7, 0.3, 1); transform-origin: 50% 50%; }
+        @keyframes flipDown { 0% { transform: rotateX(90deg); opacity: 0.2; } 60% { transform: rotateX(-12deg); opacity: 1; } 100% { transform: rotateX(0deg); } }
+        .flip-label { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+        :root[data-series="tkkg"] .flip-card { background: linear-gradient(180deg, #1d2c58 0%, #172449 49.5%, #0a1430 50.5%, #111d40 100%); }
+        :root[data-series="tkkg"] .flip-num { color: #F6C90E; }
+        @media (max-width: 380px) { .flip-card { width: 28px; height: 44px; } .flip-num { font-size: 28px; } .flip-clock { gap: 7px; } }
+
         /* i-Blase und Klappentext-Fenster */
         .pill-row { display: flex; justify-content: center; align-items: center; gap: 6px; }
         .pill-info {
@@ -882,6 +920,8 @@
         <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
         <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+        <symbol id="i-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
         <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
         <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></symbol>
     </svg>
@@ -889,6 +929,10 @@
     <header>
         <div class="logo" id="app-logo"><span class="logo-ddf"><span>?</span><span>?</span><span>?</span></span> Ranking</div>
         <div class="header-actions">
+            <button class="icon-btn bell-btn radar-btn" id="radar-btn" type="button" onclick="openRadar()" aria-label="Release Radar">
+                <svg class="icon"><use href="#i-radar"/></svg>
+                <span class="radar-dot" id="radar-dot" style="display:none;"></span>
+            </button>
             <button class="icon-btn bell-btn" id="bell-btn" type="button" onclick="toggleNotifications()" aria-label="Mitteilungen" aria-expanded="false" style="display:none;">
                 <svg class="icon"><use href="#i-bell"/></svg>
                 <span class="bell-badge" id="bell-badge" style="display:none;"></span>
@@ -1063,6 +1107,20 @@
                 <button class="icon-btn" type="button" aria-label="Schließen" onclick="closeEpisodeReviews()"><svg class="icon"><use href="#i-x"/></svg></button>
             </div>
             <div id="episode-reviews-list"></div>
+        </div>
+    </div>
+
+    <!-- RELEASE RADAR -->
+    <div class="modal-overlay" id="radarModal" onclick="if (event.target === this) closeRadar()" aria-hidden="true">
+        <div class="modal-content radar-sheet" role="dialog" aria-modal="true" aria-labelledby="radar-title">
+            <div class="modal-head">
+                <div>
+                    <div class="meta" id="radar-meta">Release Radar</div>
+                    <h2 id="radar-title">Nächste Folge</h2>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Schließen" onclick="closeRadar()"><svg class="icon"><use href="#i-x"/></svg></button>
+            </div>
+            <div id="radar-body"></div>
         </div>
     </div>
 
@@ -1360,9 +1418,14 @@
             return episode ? ` data-open-episode="${escapeHtml(episodeId(episode))}"` : '';
         }
 
+        function coverFallbackAttr(episode) {
+            const url = episode && (episode.cover || episode.coverUrl);
+            return url && /^https:\/\//.test(url) ? ` data-fallback-src="${escapeHtml(url)}"` : '';
+        }
+
         function coverImg(episode, className, clickable = false) {
             if (!episode) return `<div class="${className} cover-fallback">${icon('image')}</div>`;
-            return `<img src="${getCoverUrl(episode)}" class="${className}" alt="" loading="lazy" onerror="showCoverFallback(this)"${clickable ? openEpisodeAttr(episode) : ''}>`;
+            return `<img src="${getCoverUrl(episode)}" class="${className}" alt="" loading="lazy" onerror="showCoverFallback(this)"${coverFallbackAttr(episode)}${clickable ? openEpisodeAttr(episode) : ''}>`;
         }
 
         // Tatsächliche Header-Höhe (inkl. Notch-Abstand) messen, damit der FdT-Tab exakt bis über die Leiste reicht.
@@ -1389,6 +1452,7 @@
                 if (event.key !== 'Escape') return;
                 if (confirmResolver) return resolveConfirm(false);
                 if (document.getElementById('infoModal').classList.contains('active')) return closeEpisodeInfo();
+                if (document.getElementById('radarModal').classList.contains('active')) return closeRadar();
                 closeRateModal();
                 closeNotifications();
                 closeEpisodeReviews();
@@ -1652,6 +1716,7 @@
 
         function renderNotifications() {
             updatePickerMeta();
+            updateRadarDot();
             const bell = document.getElementById('bell-btn');
             const badge = document.getElementById('bell-badge');
             if (!currentUser.id) {
@@ -1899,6 +1964,12 @@
                     refreshSharedDailyState();
                 }, err => console.warn(`FdT (${config.name}) konnte nicht geladen werden:`, err));
             }
+
+            fb.onSnapshot(fb.collection(fb.db, 'upcoming'), snap => {
+                upcoming = snap.docs.map(d => d.data());
+                updateRadarDot();
+                if (document.getElementById('radarModal').classList.contains('active')) renderRadar();
+            }, err => console.warn('Release Radar konnte nicht geladen werden:', err));
 
             fb.onSnapshot(fb.collection(fb.db, 'announcements'), snap => {
                 announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2268,6 +2339,12 @@
             </div>`;
         }
         function showCoverFallback(image) {
+            // Erst die gespeicherte Cover-Adresse versuchen (z. B. bei gerade automatisch hinzugefügten Folgen)
+            if (image.dataset.fallbackSrc && !image.dataset.fallbackTried) {
+                image.dataset.fallbackTried = '1';
+                image.src = image.dataset.fallbackSrc;
+                return;
+            }
             const fallback = document.createElement('div');
             fallback.className = `${image.className} cover-fallback`;
             if (image.dataset.openEpisode) fallback.dataset.openEpisode = image.dataset.openEpisode;
@@ -2988,9 +3065,23 @@
                 : '';
         }
 
-        async function openEpisodeInfo(folgeId) {
+        // Wiki-Seite live über den Titel suchen (nur wenn der Titel eindeutig passt).
+        async function findWikiPageByTitle(config, titel) {
+            const words = value => new Set(String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+                .toLowerCase().replace(/-/g, '').split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !['und', 'der', 'die', 'das'].includes(w)));
+            const wanted = words(titel);
+            if (!wanted.size) return null;
+            const url = `https://${config.wikiHost}/de/api.php?action=query&list=search&srsearch=${encodeURIComponent(titel)}&srlimit=5&format=json&origin=*`;
+            const res = await fetch(url);
+            if (!res.ok) return null;
+            const results = ((await res.json()).query || {}).search || [];
+            const hit = results.find(result => !/junior|englisch/i.test(result.title) && [...wanted].every(w => words(result.title).has(w)));
+            return hit ? hit.title : null;
+        }
+
+        async function openEpisodeInfo(folgeId, episodeOverride = null) {
             const config = series();
-            const episode = stammdaten.find(item => episodeId(item) === String(folgeId));
+            const episode = episodeOverride || stammdaten.find(item => episodeId(item) === String(folgeId));
             if (!episode) return;
             const requestId = ++infoRequestId;
 
@@ -3004,7 +3095,12 @@
             modal.setAttribute('aria-hidden', 'false');
 
             const map = await loadEpisodeInfoMap();
-            const entry = map && map[config.id] ? map[config.id][episodeId(episode)] : null;
+            let entry = map && map[config.id] ? map[config.id][episodeId(episode)] : null;
+            if (!entry || !entry.wiki) {
+                const page = await findWikiPageByTitle(config, episode.titel).catch(() => null);
+                if (page) entry = { wiki: page };
+            }
+            if (requestId !== infoRequestId) return;
             if (!entry || !entry.wiki) {
                 return renderEpisodeInfo(requestId, {
                     message: `Für diese Folge gibt es im ${config.wikiName} noch keinen Klappentext.`,
@@ -3040,6 +3136,165 @@
                 });
             }
         }
+
+        // --- RELEASE RADAR ---
+        let upcoming = [];              // angekündigte Folgen (Collection "upcoming")
+        let radarTimer = null;
+
+        // Mitternacht (Europe/Berlin) eines Datums "JJJJ-MM-TT" als Zeitstempel – Sommer-/Winterzeit korrekt.
+        function berlinMidnight(dateText) {
+            const [year, month, day] = String(dateText).split('-').map(Number);
+            const utcMidnight = Date.UTC(year, month - 1, day);
+            const offsetAt = time => {
+                const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+                }).formatToParts(new Date(time)).map(part => [part.type, part.value]));
+                return Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second) - time;
+            };
+            let result = utcMidnight - offsetAt(utcMidnight);
+            result = utcMidnight - offsetAt(result);
+            return result;
+        }
+
+        // Angekündigte Folgen einer Serie, die noch nicht in der App sind; erschienene bleiben einen Tag sichtbar.
+        function radarEntries(seriesId = series().id) {
+            const known = new Set(seriesData[seriesId].episodes.map(episodeId));
+            const now = Date.now();
+            return upcoming
+                .filter(entry => entry.series === seriesId && !known.has(entry.folgeId) && /^\d{4}-\d{2}-\d{2}$/.test(entry.releaseDate || ''))
+                .map(entry => ({ ...entry, releaseAt: berlinMidnight(entry.releaseDate) }))
+                .filter(entry => entry.releaseAt > now - 86400e3)
+                .sort((a, b) => a.releaseAt - b.releaseAt);
+        }
+
+        function updateRadarDot() {
+            const next = radarEntries()[0];
+            const soon = next && next.releaseAt - Date.now() < 7 * 86400e3;
+            document.getElementById('radar-dot').style.display = soon ? '' : 'none';
+        }
+
+        function countdownParts(ms) {
+            const total = Math.max(0, Math.floor(ms / 1000));
+            return { days: Math.floor(total / 86400), hours: Math.floor(total / 3600) % 24, minutes: Math.floor(total / 60) % 60, seconds: total % 60 };
+        }
+
+        function flipUnitHtml(key, value, label, minDigits = 2) {
+            const digits = String(value).padStart(minDigits, '0').split('');
+            return `<div class="flip-unit" data-unit="${key}">
+                <div class="flip-digits">${digits.map(d => `<span class="flip-card"><span class="flip-num">${d}</span></span>`).join('')}</div>
+                <span class="flip-label">${label}</span>
+            </div>`;
+        }
+
+        // Nur geänderte Ziffern ersetzen und umklappen lassen.
+        function updateFlipUnit(key, value, minDigits = 2) {
+            const unit = document.querySelector(`#radar-body .flip-unit[data-unit="${key}"] .flip-digits`);
+            if (!unit) return;
+            const digits = String(value).padStart(minDigits, '0').split('');
+            if (unit.children.length !== digits.length) {
+                unit.innerHTML = digits.map(d => `<span class="flip-card"><span class="flip-num">${d}</span></span>`).join('');
+                return;
+            }
+            digits.forEach((digit, index) => {
+                const card = unit.children[index];
+                const num = card.querySelector('.flip-num');
+                if (num.textContent === digit) return;
+                num.textContent = digit;
+                card.classList.remove('flip');
+                void card.offsetWidth;
+                card.classList.add('flip');
+            });
+        }
+
+        function tickRadar() {
+            const next = radarEntries()[0];
+            if (!next) return;
+            const left = next.releaseAt - Date.now();
+            const parts = countdownParts(left);
+            updateFlipUnit('days', parts.days, parts.days >= 100 ? 3 : 2);
+            updateFlipUnit('hours', parts.hours);
+            updateFlipUnit('minutes', parts.minutes);
+            updateFlipUnit('seconds', parts.seconds);
+            if (left <= 0 && !document.querySelector('#radar-body .radar-released')) renderRadar();
+        }
+
+        function renderRadar() {
+            const config = series();
+            const body = document.getElementById('radar-body');
+            const entries = radarEntries();
+            document.getElementById('radar-meta').textContent = `Release Radar · ${config.name}`;
+            if (!entries.length) {
+                document.getElementById('radar-title').textContent = 'Nächste Folge';
+                body.innerHTML = `<div class="empty-state">${icon('radar')}<p>Für ${escapeHtml(config.name)} ist gerade keine neue Folge mit Termin angekündigt.</p></div>`;
+                return;
+            }
+            const next = entries[0];
+            const episode = { nr: next.nr, titel: next.titel, jahr: Number(next.releaseDate.slice(0, 4)), folgeId: next.folgeId, coverUrl: next.coverUrl || '' };
+            const released = next.releaseAt <= Date.now();
+            const dateLabel = new Date(next.releaseAt).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            const parts = countdownParts(next.releaseAt - Date.now());
+            document.getElementById('radar-title').textContent = released ? 'Jetzt erschienen!' : 'Nächste Folge';
+
+            const later = entries.slice(1).map(entry => `<li class="rank-item">
+                    ${coverImg({ nr: entry.nr, titel: entry.titel, folgeId: entry.folgeId, coverUrl: entry.coverUrl || '' }, 'cover-thumb')}
+                    <div class="rank-body"><div class="rank-title">${escapeHtml(episodeLabel({ nr: entry.nr, titel: entry.titel }))}</div>
+                    <div class="rank-sub">${escapeHtml(new Date(entry.releaseAt).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'long', year: 'numeric' }))}</div></div>
+                </li>`).join('');
+
+            body.innerHTML = `
+                <div class="radar-hero">
+                    <div class="daily-kicker"><span class="pill">${escapeHtml(episodeMeta(episode))}</span>${upcomingInfoBubble(next)}</div>
+                    ${coverImg(episode, 'cover-img-detail')}
+                    <h3 class="daily-title">${escapeHtml(next.titel)}</h3>
+                    <div class="radar-date">${icon('calendar', 'icon-sm')} ${released ? 'Erschienen am' : 'Erscheint am'} ${escapeHtml(dateLabel)} · 00:00 Uhr</div>
+                    ${getMusicLinks(episode)}
+                    ${released
+                        ? `<div class="radar-released">${icon('check')} Die Folge ist da! Sobald sie in der App ist, kannst du sie bewerten.</div>`
+                        : `<div class="flip-clock" role="timer" aria-label="Countdown bis zur Veröffentlichung">
+                            ${flipUnitHtml('days', parts.days, 'Tage', parts.days >= 100 ? 3 : 2)}
+                            ${flipUnitHtml('hours', parts.hours, 'Stunden')}
+                            ${flipUnitHtml('minutes', parts.minutes, 'Minuten')}
+                            ${flipUnitHtml('seconds', parts.seconds, 'Sekunden')}
+                        </div>`}
+                </div>
+                ${later ? `<div class="section-title">Danach <span>${entries.length - 1}</span></div><ol class="rank-list">${later}</ol>` : ''}
+                <p class="radar-note">Termin laut ${escapeHtml(next.quelle || 'Ankündigung')} – Veröffentlichungen können sich verschieben.</p>`;
+        }
+
+        function openRadar() {
+            closeNotifications();
+            renderRadar();
+            const modal = document.getElementById('radarModal');
+            modal.querySelector('.modal-content').scrollTop = 0;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            clearInterval(radarTimer);
+            radarTimer = setInterval(tickRadar, 1000);
+        }
+
+        function closeRadar() {
+            clearInterval(radarTimer);
+            radarTimer = null;
+            const modal = document.getElementById('radarModal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        // i-Blase für angekündigte Folgen: Wiki-Seite wird live über den Titel gesucht.
+        function upcomingInfoBubble(entry) {
+            return `<button class="pill pill-info" type="button" data-info-upcoming="${escapeHtml(entry.series + '|' + entry.folgeId)}" aria-label="Inhalt von ${escapeHtml(entry.titel)}" title="Inhalt">i</button>`;
+        }
+
+        document.addEventListener('click', event => {
+            const bubble = event.target.closest('[data-info-upcoming]');
+            if (!bubble) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const [seriesId, folgeId] = bubble.dataset.infoUpcoming.split('|');
+            const entry = upcoming.find(item => item.series === seriesId && item.folgeId === folgeId);
+            if (entry) openEpisodeInfo(folgeId, { nr: entry.nr, titel: entry.titel, jahr: Number(entry.releaseDate.slice(0, 4)), folgeId });
+        });
 
         function closeEpisodeInfo() {
             infoRequestId++;
@@ -3195,7 +3450,7 @@
             if (!dailyShuffling) backdrop.style.setProperty('--cover', `url("${getCoverUrl(dailyFolge)}")`);
             const coverHtml = dailyShuffling
                 ? `<div class="q-loader q-loader-${series().id}" role="status">${series().loaderChars.map(char => `<span aria-hidden="true">${escapeHtml(char)}</span>`).join('')}<span class="sr-only">Neuer Fall wird gemischt…</span></div>`
-                : `<img src="${getCoverUrl(dailyFolge)}" class="cover-img-daily" alt="Cover ${escapeHtml(episodeLabel(dailyFolge))}" onerror="showCoverFallback(this)"${openEpisodeAttr(dailyFolge)}>`;
+                : `<img src="${getCoverUrl(dailyFolge)}" class="cover-img-daily" alt="Cover ${escapeHtml(episodeLabel(dailyFolge))}" onerror="showCoverFallback(this)"${coverFallbackAttr(dailyFolge)}${openEpisodeAttr(dailyFolge)}>`;
             c.innerHTML = `
                 <div class="daily-kicker ${dim}"><span class="pill">${escapeHtml(episodeMeta(dailyFolge))}</span>${infoBubble(dailyFolge)}</div>
                 <div class="daily-cover">${coverHtml}</div>

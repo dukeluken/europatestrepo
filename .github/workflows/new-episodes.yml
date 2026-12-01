@@ -1,0 +1,62 @@
+# Sucht täglich nach neuen Folgen von Die drei ??? und TKKG (ohne KI) und trägt sie in die App ein.
+# Benötigt das Repository-Secret FIREBASE_SERVICE_ACCOUNT (Inhalt von migration/service-account.json).
+name: Neue Folgen suchen
+
+on:
+  schedule:
+    - cron: '15 5 * * *'   # täglich 05:15 UTC = 06:15 Uhr (Winterzeit) bzw. 07:15 Uhr (Sommerzeit)
+  workflow_dispatch:        # zusätzlich manuell startbar (Actions → "Neue Folgen suchen" → Run workflow)
+
+permissions:
+  contents: write           # zum Committen neuer Cover
+
+concurrency:
+  group: new-episodes
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: migration/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        working-directory: migration
+        run: npm ci
+
+      - name: Zugangsdaten bereitstellen
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then echo "Secret FIREBASE_SERVICE_ACCOUNT fehlt"; exit 1; fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > migration/service-account.json
+
+      - name: Nach neuen Folgen suchen
+        id: check
+        working-directory: migration
+        run: node check-new-episodes.mjs
+
+      - name: Neue Cover committen
+        if: steps.check.outputs.changes != '0'
+        run: |
+          git config user.name "Europa Ranking Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/ddf_covers public/tkkg_covers
+          if git diff --cached --quiet; then echo "Keine neuen Cover-Dateien"; else git commit -m "Automatisch: neue Folgen und Cover" && git push; fi
+
+      - name: App deployen
+        if: steps.check.outputs.changes != '0'
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ github.workspace }}/migration/service-account.json
+        run: npx --yes firebase-tools@15.32.1 deploy --only hosting --project ddf-ranking-opzic --non-interactive
+
+      - name: Zugangsdaten entfernen
+        if: always()
+        run: rm -f migration/service-account.json
